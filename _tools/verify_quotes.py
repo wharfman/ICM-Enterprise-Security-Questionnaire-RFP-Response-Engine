@@ -7,8 +7,9 @@ Checks, per _templates/evidence-entry.md:
     - every question in the batch has exactly one entry, and no unknown IDs
     - Match is DIRECT, PARTIAL or NONE; NONE carries [NEEDS HUMAN INPUT], the others have quotes
     - every quoted File exists under _shared/, every quote appears word for word in its
-      body text (not its front matter), its Section is a heading in that file (or the
-      page title, for text above the first heading), and its URL is that file's source URL
+      body text (not its front matter), it sits under its named Section (that heading and
+      its subsections, or the page title for text above the first heading), and its URL
+      is that file's source URL
     - inside an entry, every non-blank line is a heading, a field (- Name: value) or a
       quote line starting with >, so no quote line or note is silently skipped
 
@@ -60,12 +61,30 @@ def contains_quote(file_text: str, quote: str) -> bool:
     return _plain(_demarkdown(quote)) in _plain(_demarkdown(file_text))
 
 
-def headings(file_text: str) -> set[str]:
-    found = {_plain(_demarkdown(m.group(1))) for m in re.finditer(r"^#{1,6}\s+(.+?)\s*#*\s*$", file_text, re.M)}
+def section_spans(file_text: str) -> list[tuple[str, str]]:
+    """(heading, text) for every section of the page body. A section runs from its heading to
+    the next heading of the same or higher level, so it includes its subsections. The page
+    title names the text above the first heading."""
     title = re.search(r'^title:\s*["\']?(.+?)["\']?\s*$', file_text, re.M)
-    if title:
-        found.add(_plain(title.group(1)))
-    return found
+    lines = body_text(file_text).splitlines()
+    heads = [(i, len(m.group(1)), m.group(2)) for i, line in enumerate(lines)
+             if (m := re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line))]
+    first = heads[0][0] if heads else len(lines)
+    spans = [(title.group(1) if title else "", "\n".join(lines[:first]))]
+    for n, (i, level, name) in enumerate(heads):
+        end = next((j for j, lv, _ in heads[n + 1:] if lv <= level), len(lines))
+        spans.append((name, "\n".join(lines[i + 1:end])))
+    return spans
+
+
+def in_section(file_text: str, section: str, quote: str) -> str:
+    """'' if the quote sits under the named section, else why not."""
+    named = [t for h, t in section_spans(file_text) if _plain(_demarkdown(h)) == _plain(_demarkdown(section))]
+    if not named:
+        return f"section {section!r} is not a heading (or the page title) in"
+    if any(contains_quote(t, quote) for t in named):
+        return ""
+    return f"quote does not sit under section {section!r} in"
 
 
 # ---------- parsing ----------
@@ -146,8 +165,8 @@ def check_evidence(evidence_path: Path, batch_path: Path) -> list[str]:
                 errs.append(f"{where}: empty quote")
             elif not contains_quote(text, ev["quote"]):
                 errs.append(f"{where}: quote not found word for word in {ev['file']}")
-            if _plain(_demarkdown(ev["section"])) not in headings(text):
-                errs.append(f"{where}: section {ev['section']!r} is not a heading in {ev['file']}")
+            elif why := in_section(text, ev["section"], ev["quote"]):
+                errs.append(f"{where}: {why} {ev['file']}")
             src = SOURCE_HEADER.match(text)
             if src and not ev["url"].split("#")[0] == src.group(1):
                 errs.append(f"{where}: URL should be {src.group(1)}")

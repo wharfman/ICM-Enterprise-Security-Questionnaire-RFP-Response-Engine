@@ -16,9 +16,9 @@ Do NOT load: `../../_shared/policies/` (facts come only from the evidence file),
 1. Stop if the evidence file is missing or `02_evidence-lookup`'s check for this batch is not `pass`.
 2. Copy `answer-block.md` once per question.
    - DIRECT: draft an answer within the allowed values and limits.
-   - PARTIAL: draft only what the evidence supports, and set Status to PARTIAL.
+   - PARTIAL: draft only what the evidence supports, and set Status to PARTIAL. Answer Yes only if the evidence supports the main thing the question asks; otherwise `[NEEDS HUMAN INPUT]`.
    - NONE: set Answer to `[NEEDS HUMAN INPUT]` and give the reason.
-   - Cite the evidence behind every answer by its IDs from the evidence entry (E1, E2).
+   - Cite the evidence behind every answer by its IDs from the evidence entry (E1, E2). Choose Ownership from the evidence, per `definition-of-done.md`.
 3. Use nothing outside the evidence: no new facts, dates, numbers, certifications or commitments.
 
 ## Outputs
@@ -29,7 +29,7 @@ Do NOT load: `../../_shared/policies/` (facts come only from the evidence file),
 
 Re-read the draft file against the batch and the evidence file. Pass only if all of these hold:
 - every question in the batch has a block;
-- every Answer and Ownership is a value from the batch header;
+- every Answer is a value from the batch header or `[NEEDS HUMAN INPUT]`, and every Ownership is a value from the batch header;
 - every answer except `[NEEDS HUMAN INPUT]` cites E IDs that exist in its question's evidence entry;
 - no answer rests on a NONE entry.
 

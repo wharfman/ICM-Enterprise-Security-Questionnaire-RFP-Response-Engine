@@ -2,6 +2,13 @@
 
 The flow in one line: parse the questionnaire, find the evidence, draft from it, flag what is uncertain, assemble what people decided.
 
+```
+01_intake -> [review] -> 02_evidence-lookup -> [review] -> 03_drafting -> [review]
+  -> 04_compliance-review -> [security/legal decide flags] -> 05_assembly
+```
+
+`[review]`: the person reviews or edits the output before the next stage runs (see "Review between stages" in `AGENTS.md`).
+
 | Stage | Job |
 |-------|-----|
 | 01_intake | Parse and batch the questionnaire |
