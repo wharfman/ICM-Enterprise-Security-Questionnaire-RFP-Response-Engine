@@ -1,35 +1,19 @@
-# Task Routing
+# Security Questionnaire & RFP Response Engine - the pipeline
 
-## Before the First Run
+The flow in one line: parse the questionnaire, find the evidence, draft from it, flag what is uncertain, assemble what people decided.
 
-1. `pip install -r requirements.txt`
-2. `python _tools/ingest_handbook.py` (rebuilds `shared/policies/gitlab-handbook/`)
+| Stage | Job |
+|-------|-----|
+| 01_intake | Parse and batch the questionnaire |
+| 02_evidence-lookup | Find evidence, one domain batch |
+| 03_drafting | Draft answers from evidence only |
+| 04_compliance-review | Flag edge cases for reviewers |
+| 05_assembly | Apply decisions, build the response |
 
-## Starting a Run
+Each stage's own `CONTEXT.md` holds its inputs, outputs and check.
 
-Collect these per-deal details before stage 01:
+Factory (stable, every run): `_shared/{rules.md, voice.md, definition-of-done.md, company-profile.md, review-rules.md}`, `_shared/policies/`, `_shared/frameworks/`
 
-1. Client name. Derive the client slug (lowercase-with-hyphens, for example `acme-corp`).
-2. Questionnaire type (security questionnaire, RFP, or both) and framework if named (CAIQ v4.1, SIG, custom).
-3. Due date.
-4. The questionnaire file, saved to `stages/01-intake/input/` with the client slug in its name.
+Product (new each run): each stage's `output/`, named by client slug
 
-## Task Map
-
-| Task | Stage | Contract |
-|------|-------|----------|
-| Parse and batch a new questionnaire | 01-intake | stages/01-intake/CONTEXT.md |
-| Find evidence for one batch | 02-evidence-lookup | stages/02-evidence-lookup/CONTEXT.md |
-| Draft answers for one batch | 03-drafting | stages/03-drafting/CONTEXT.md |
-| Check one batch, then merge flags | 04-compliance-review | stages/04-compliance-review/CONTEXT.md |
-| Build the final response | 05-assembly | stages/05-assembly/CONTEXT.md |
-
-## Pipeline
-
-```
-01-intake (all questions -> domain batches) -> [review]
-  for each batch: 02-evidence-lookup -> [review] -> 03-drafting -> [review] -> 04 check
-  04 merge -> one review-flags file -> [legal/security decide] -> 05-assembly
-```
-
-Run one stage, on one batch, per session. After each stage, stop and let the human review or edit the output. The next stage reads whatever is in the previous `output/` folder, including human edits.
+A stage is complete for a client (or batch) when its `output/` holds that artifact and its check file's first line says `pass`. A placeholder that only keeps the empty folder in git does not count.

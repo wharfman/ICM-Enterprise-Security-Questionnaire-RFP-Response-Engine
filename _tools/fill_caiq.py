@@ -3,8 +3,9 @@
 Usage (from the workspace root):
     python _tools/fill_caiq.py <source.xlsx> <final-response.md> [<out.xlsx>] [--allow-gaps]
 
-<final-response.md> uses the answer block format in _config/answer-style.md.
-<out.xlsx> defaults to stages/05-assembly/output/<client-slug>-final-response.xlsx, where
+<final-response.md> uses the answer block format in _templates/answer-block.md.
+Also writes stages/05_assembly/output/<client-slug>-check.md (pass, or fail: <why>).
+<out.xlsx> defaults to stages/05_assembly/output/<client-slug>-final-response.xlsx, where
 <client-slug> is the part of the Markdown file name before "-final-response".
 
 Refuses to write (exit 1) if any question is missing, has an answer or ownership outside
@@ -18,9 +19,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir from sys.path
-from caiq_common import ROOT, is_gap, load_caiq, normalize_answer, parse_answer_blocks  # noqa: E402
+from caiq_common import ROOT, is_gap, load_caiq, normalize_answer, parse_answer_blocks, write_check  # noqa: E402
 
-OUT_DIR = ROOT / "stages" / "05-assembly" / "output"
+OUT_DIR = ROOT / "stages" / "05_assembly" / "output"
 
 
 def main() -> None:
@@ -29,11 +30,9 @@ def main() -> None:
     if len(args) not in (2, 3):
         sys.exit(__doc__)
     src, md = Path(args[0]), Path(args[1])
-    if len(args) == 3:
-        out = Path(args[2])
-    else:
-        slug = md.stem.split("-final-response")[0]
-        out = OUT_DIR / f"{slug}-final-response.xlsx"
+    slug = md.stem.split("-final-response")[0]
+    out = Path(args[2]) if len(args) == 3 else OUT_DIR / f"{slug}-final-response.xlsx"
+    check = OUT_DIR / f"{slug}-check.md"
     if out.resolve() == src.resolve():
         sys.exit("Refusing to overwrite the source questionnaire")
 
@@ -76,11 +75,13 @@ def main() -> None:
     if gaps and not allow_gaps:
         errors.append(f"{len(gaps)} questions still say [NEEDS HUMAN INPUT]: {', '.join(gaps)}")
     if errors:
+        write_check(check, f"{len(errors)} problems, first: {errors[0]}")
         print("NOT WRITTEN. Fix these first:", *errors, sep="\n  ")
         sys.exit(1)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     caiq.workbook.save(out)
+    write_check(check, f"{len(gaps)} questions left blank (--allow-gaps)" if gaps else None)
     print(f"Wrote {written} of {len(caiq.questions)} answers to {out}")
     if gaps:
         print(f"Left blank ({len(gaps)} gaps): {', '.join(gaps)}")

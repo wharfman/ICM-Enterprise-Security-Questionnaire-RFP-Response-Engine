@@ -146,7 +146,7 @@ def load_caiq(path: str | Path) -> Caiq:
 
 # ---------------------------------------------------------------------------
 # Answer blocks: the Markdown format stages 03 to 05 write (defined in
-# _config/answer-style.md). One block per question:
+# _templates/answer-block.md). One block per question:
 #
 #   ### A&A-01.1
 #   - Answer: Yes
@@ -198,6 +198,12 @@ def parse_answer_blocks(markdown: str) -> dict[str, dict[str, str]]:
 
 def is_gap(value: str) -> bool:
     return not value or GAP_MARKER in value
+
+
+def write_check(path: Path, failure: str | None) -> None:
+    """Write a stage check file: first line `pass` or `fail: <why>` (see _shared/rules.md)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(("pass" if failure is None else f"fail: {failure}") + "\n", encoding="utf-8")
 
 
 def md_cell(text: str) -> str:

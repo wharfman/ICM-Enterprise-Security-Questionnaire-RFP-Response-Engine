@@ -14,9 +14,9 @@ This folder is the test harness, not a pipeline stage. Stages never read it. Onl
 From the workspace root:
 
 1. Engine only (before human review): combine the stage 03 drafts, then score them.
-   `cat stages/03-drafting/output/[client-slug]-*-draft-answers.md > eval/results/[client-slug]-all-drafts.md`
+   `cat stages/03_drafting/output/[client-slug]-*-draft-answers.md > eval/results/[client-slug]-all-drafts.md`
    `python _tools/score.py eval/results/[client-slug]-all-drafts.md`
-2. Final response: `python _tools/score.py stages/05-assembly/output/[client-slug]-final-response.md`
+2. Final response: `python _tools/score.py stages/05_assembly/output/[client-slug]-final-response.md`
 
 ## What Gets Measured (in order of importance)
 
@@ -30,5 +30,5 @@ From the workspace root:
 
 ## Rules
 
-- Never copy anything from `answer-key/` into `shared/`, `_config/` or any stage folder.
+- Never copy anything from `answer-key/` into `_shared/`, `_templates/` or any stage folder.
 - A disagreement is not proof of error: GitLab may answer from non-public evidence. Read the cited evidence before judging.

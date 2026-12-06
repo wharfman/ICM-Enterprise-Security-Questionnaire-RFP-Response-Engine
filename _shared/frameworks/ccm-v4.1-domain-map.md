@@ -1,8 +1,8 @@
 # CCM v4.1 Domain Map
 
-Where to start looking in `shared/policies/gitlab-handbook/` for each CAIQ v4.1 domain. Stage 02 loads only its own domain's row plus the Cross-Domain list. These are starting points, not limits: search `INDEX.md` for anything the paths below miss.
+Where to start looking in `_shared/policies/gitlab-handbook/` for each CAIQ v4.1 domain. Stage 02 loads only its own domain's row plus the Cross-Domain list. These are starting points, not limits: search `INDEX.md` for anything the paths below miss.
 
-Paths are relative to `shared/policies/gitlab-handbook/`. A path ending in `/` means the whole folder.
+Paths are relative to `_shared/policies/gitlab-handbook/`. A path ending in `/` means the whole folder.
 
 ## Cross-Domain (check for every domain)
 

@@ -4,8 +4,9 @@ Usage (from the workspace root):
     python _tools/parse_caiq.py <questionnaire.xlsx> <client-slug>
 
 Writes:
-    stages/01-intake/output/<client-slug>-questions.md
-    stages/01-intake/output/batches/<client-slug>-<domain>.md   (one per CAIQ domain)
+    stages/01_intake/output/<client-slug>-questions.md
+    stages/01_intake/output/batches/<client-slug>-<domain>.md   (one per CAIQ domain)
+    stages/01_intake/output/<client-slug>-check.md              (pass, or fail: <why>)
 
 Deterministic: the same spreadsheet always gives the same files. Question text is
 copied verbatim (line breaks become <br>, pipes are escaped). Exits non-zero if the
@@ -20,9 +21,9 @@ from collections import OrderedDict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir from sys.path
-from caiq_common import ROOT, domain_slug, load_caiq, md_cell  # noqa: E402
+from caiq_common import ROOT, domain_slug, load_caiq, md_cell, write_check  # noqa: E402
 
-OUT = ROOT / "stages" / "01-intake" / "output"
+OUT = ROOT / "stages" / "01_intake" / "output"
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
@@ -103,7 +104,10 @@ def main() -> None:
     for code, items in domains.items():
         print(f"  {code:4} {len(items):3}  batches/{slug}-{domain_slug(code)}.md")
     if not (len(qs) == rows_with_ids == total):
-        sys.exit(f"AUDIT FAILED: source rows {rows_with_ids}, parsed {len(qs)}, batched {total}")
+        why = f"source rows {rows_with_ids}, parsed {len(qs)}, batched {total}"
+        write_check(OUT / f"{slug}-check.md", why)
+        sys.exit(f"AUDIT FAILED: {why}")
+    write_check(OUT / f"{slug}-check.md", None)
     print(f"Audit passed: source rows {rows_with_ids} = parsed {len(qs)} = batched {total}")
     if prefilled:
         print(f"WARNING: {len(prefilled)} questions already have answers in the source (listed under Issues)")

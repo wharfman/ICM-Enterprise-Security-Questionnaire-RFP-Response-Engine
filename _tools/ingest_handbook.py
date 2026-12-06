@@ -1,4 +1,4 @@
-"""Rebuild the GitLab handbook snapshot in shared/policies/gitlab-handbook/.
+"""Rebuild the GitLab handbook snapshot in _shared/policies/gitlab-handbook/.
 
 Deterministic: reads the pinned commit and path list from setup/handbook-sources.txt,
 does a sparse, blobless clone into .cache/handbook-repo/, and copies the Markdown
@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "setup" / "handbook-sources.txt"
 CACHE = ROOT / ".cache" / "handbook-repo"
-DEST = ROOT / "shared" / "policies" / "gitlab-handbook"
+DEST = ROOT / "_shared" / "policies" / "gitlab-handbook"
 REPO_URL = "https://gitlab.com/gitlab-com/content-sites/handbook.git"
 SITE_URL = "https://handbook.gitlab.com"
 

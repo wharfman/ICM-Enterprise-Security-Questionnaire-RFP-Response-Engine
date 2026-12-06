@@ -3,7 +3,7 @@
 Usage (from the workspace root):
     python _tools/score.py <answers.md> [--key <answer-key.xlsx>]
 
-<answers.md> is any file in the answer block format from _config/answer-style.md: a
+<answers.md> is any file in the answer block format from _templates/answer-block.md: a
 stage 03 draft (score the engine before human review) or a stage 05 final response.
 Several files can be scored together by concatenating them first, e.g. all batch drafts.
 Writes eval/results/<answers-file-stem>-scorecard.md and prints a summary.
