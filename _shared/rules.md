@@ -5,7 +5,8 @@ Hard rules for every stage. Stage contracts point here; they do not repeat these
 ## Evidence
 
 - Every factual claim traces to a file in `_shared/policies/` or `_shared/approved-answers/`. No source, no claim: write `[NEEDS HUMAN INPUT]`, exactly this text.
-- Quote evidence word for word, with its file path, section heading and the source URL from the file's first line.
+- Quote evidence word for word in the format of `_templates/evidence-entry.md`: file path, section heading and the source URL from the file's first line. One contiguous passage per entry; never join passages with "...".
+- Answers cite evidence by its ID in the question's evidence entry (E1, E2).
 - Never add facts, certifications, dates, numbers or commitments that are not in the evidence.
 - Never promise future work, timelines or contractual terms unless the evidence states them.
 - Evidence about a product outside the scope in `company-profile.md` does not answer a question.

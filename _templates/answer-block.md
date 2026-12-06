@@ -4,4 +4,4 @@
 - Description: {one or more lines of text}
 - CSC Responsibilities: {only when ownership is shared or CSC-owned}
 - Status: {DRAFTED | PARTIAL | [NEEDS HUMAN INPUT]}
-- Citations: {file path#section (source URL)}; {more}
+- Citations: {E1, E2: evidence IDs from this question's entry in the evidence file}
