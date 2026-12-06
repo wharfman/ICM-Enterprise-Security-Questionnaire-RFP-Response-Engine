@@ -1,11 +1,16 @@
 # Review Rules
 
 ## Reviewers
-- Security: {{SECURITY_REVIEWER}}
-- Legal: {{LEGAL_REVIEWER}}
+- Security: Project owner (stands in for GitLab Security Compliance during the test-bed run)
+- Legal: Project owner (stands in for GitLab Legal during the test-bed run)
 
 ## Always Route to Legal
-{{LEGAL_REVIEW_TOPICS}}
+- Liability
+- Indemnity
+- Insurance
+- Breach notification timelines
+- Data residency commitments
+- Audit rights
 
 ## Approved Answer Max Age
-{{APPROVED_ANSWER_MAX_AGE}}
+12 months from the approval date.

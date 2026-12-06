@@ -1,5 +1,6 @@
 ### {QUESTION-ID}
 - Match: {DIRECT | PARTIAL | NONE}
+- Limits: {only when Match is PARTIAL: what the question asks that the evidence does not show}
 - Approved answer: {none | path under _shared/approved-answers/ (approved YYYY-MM-DD), add STALE if older than the max age}
 - Gap: {only when Match is NONE: [NEEDS HUMAN INPUT] and what evidence would answer it}
 

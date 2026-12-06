@@ -13,9 +13,13 @@ Do NOT load: `../../_shared/policies/` (facts come only from the evidence file),
 
 ## Process
 
-1. Stop if the evidence file or its check is missing or not `pass`.
-2. Copy `answer-block.md` once per question. DIRECT: draft within the allowed values and limits. PARTIAL: draft only what the evidence supports, Status PARTIAL. NONE: Answer `[NEEDS HUMAN INPUT]`, with the reason. Cite the evidence behind every answer by its IDs from the evidence entry (E1, E2).
-3. Nothing outside the evidence: no new facts, dates, numbers, certifications or commitments.
+1. Stop if the evidence file is missing or `02_evidence-lookup`'s check for this batch is not `pass`.
+2. Copy `answer-block.md` once per question.
+   - DIRECT: draft an answer within the allowed values and limits.
+   - PARTIAL: draft only what the evidence supports, and set Status to PARTIAL.
+   - NONE: set Answer to `[NEEDS HUMAN INPUT]` and give the reason.
+   - Cite the evidence behind every answer by its IDs from the evidence entry (E1, E2).
+3. Use nothing outside the evidence: no new facts, dates, numbers, certifications or commitments.
 
 ## Outputs
 
@@ -23,4 +27,10 @@ Do NOT load: `../../_shared/policies/` (facts come only from the evidence file),
 
 ## Check
 
-Run `python _tools/verify_quotes.py drafts stages/03_drafting/output/[client-slug]-[domain-slug]-draft-answers.md stages/02_evidence-lookup/output/[client-slug]-[domain-slug]-evidence.md stages/01_intake/output/batches/[client-slug]-[domain-slug].md`. It confirms every question has a block with an allowed value and a Status, and every answer cites evidence IDs that exist for its question and is not built on a NONE match. It writes `output/[client-slug]-[domain-slug]-check.md`. Whether each sentence is truly supported by its quotes is judged in `04_compliance-review`.
+Re-read the draft file against the batch and the evidence file. Pass only if all of these hold:
+- every question in the batch has a block;
+- every Answer and Ownership is a value from the batch header;
+- every answer except `[NEEDS HUMAN INPUT]` cites E IDs that exist in its question's evidence entry;
+- no answer rests on a NONE entry.
+
+Write `output/[client-slug]-[domain-slug]-check.md`, first line `pass` or `fail: <the first problem>`. Whether each sentence is truly supported by its quotes is judged in `04_compliance-review`.

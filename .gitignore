@@ -18,3 +18,6 @@ _shared/frameworks/ccm-v4.1/*
 eval/answer-key/*
 !eval/answer-key/.gitkeep
 !eval/answer-key/CONTEXT.md
+
+# Customer spreadsheets in a run: CSA templates, not redistributed
+stages/**/*.xlsx
