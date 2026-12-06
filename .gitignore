@@ -1,0 +1,20 @@
+# macOS archive debris
+__MACOSX/
+._*
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Handbook snapshot: rebuilt by setup/scripts/ingest_handbook.py, never committed
+.cache/
+shared/policies/gitlab-handbook/
+
+# CSA material: licensed downloads, not redistributed. See the CONTEXT.md beside each.
+shared/frameworks/ccm-v4.1/*
+!shared/frameworks/ccm-v4.1/CONTEXT.md
+eval/answer-key/*
+!eval/answer-key/.gitkeep
+!eval/answer-key/CONTEXT.md

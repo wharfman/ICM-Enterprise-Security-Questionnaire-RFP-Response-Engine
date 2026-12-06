@@ -1,0 +1,22 @@
+# GitLab handbook snapshot definition, read by setup/scripts/ingest_handbook.py
+# Repo: https://gitlab.com/gitlab-com/content-sites/handbook
+# Change the commit deliberately; every citation records it.
+commit 48b3719201dd36b01499c7bddb5294ca7b8eef21
+
+# Paths under the repo to copy (folders are copied recursively, Markdown only)
+content/handbook/security
+content/handbook/legal/privacy
+content/handbook/legal/data-processing-agreement.md
+content/handbook/legal/vendor-dpa.md
+content/handbook/legal/record-retention-policy.md
+content/handbook/legal/acceptable-use-policy.md
+content/handbook/legal/dora.md
+content/handbook/engineering/infrastructure-platforms
+content/handbook/engineering/gitlab-com
+content/handbook/engineering/monitoring
+content/handbook/engineering/deployments-and-releases
+content/handbook/engineering/incident-management.md
+content/handbook/engineering/on-call.md
+content/handbook/business-technology
+content/handbook/people-group/offboarding
+content/handbook/people-policies

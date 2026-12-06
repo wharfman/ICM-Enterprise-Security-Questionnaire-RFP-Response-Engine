@@ -1,10 +1,10 @@
 # Company Profile
 
 ## Company
-{{COMPANY_NAME}}
+GitLab Inc.
 
 ## Products in Scope
-{{PRODUCTS_IN_SCOPE}}
+GitLab.com (GitLab's multi-tenant SaaS offering). Evidence that applies only to GitLab Dedicated or self-managed GitLab does not answer a question.
 
 ## Certifications
 {{CERTIFICATIONS}}
