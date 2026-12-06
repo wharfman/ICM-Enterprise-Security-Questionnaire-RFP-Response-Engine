@@ -3,7 +3,7 @@
 ## Before the First Run
 
 1. `pip install -r requirements.txt`
-2. `python setup/scripts/ingest_handbook.py` (rebuilds `shared/policies/gitlab-handbook/`)
+2. `python _tools/ingest_handbook.py` (rebuilds `shared/policies/gitlab-handbook/`)
 
 ## Starting a Run
 

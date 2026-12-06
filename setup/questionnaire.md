@@ -16,4 +16,4 @@ Already set for the GitLab test bed: company name (GitLab Inc.) and product scop
 
 1. Replace each placeholder in `_config/` with its answer.
 2. Search `_config/` for `{{` and confirm none remain.
-3. Confirm `shared/policies/gitlab-handbook/INDEX.md` exists; if not, run `python setup/scripts/ingest_handbook.py`.
+3. Confirm `shared/policies/gitlab-handbook/INDEX.md` exists; if not, run `python _tools/ingest_handbook.py`.

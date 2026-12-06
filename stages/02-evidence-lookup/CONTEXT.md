@@ -6,11 +6,11 @@ One job: find the evidence for each question in one domain batch. Do not draft a
 
 | Source | File/Location | Section/Scope | Why |
 |--------|---------------|---------------|-----|
-| Domain batch | ../01-intake/output/batches/[client-slug]-[domain-code].md | Full file | Questions to research |
+| Domain batch | ../01-intake/output/batches/[client-slug]-[domain-code].md | Full file | Questions, and the CCM controls they test |
 | Handbook index | ../../shared/policies/gitlab-handbook/INDEX.md | Search it; do not load it whole | Find candidate files |
 | Policies | ../../shared/policies/ | Only files matching each question's topic | Source of truth |
 | Approved answers | ../../shared/approved-answers/ | Matching entries only | Reusable wording |
-| Framework material | ../../shared/frameworks/ | This domain's controls only | What the question really asks |
+| Domain map | ../../shared/frameworks/ccm-v4.1-domain-map.md | This domain's row and Cross-Domain list | Where to search first |
 | Company profile | ../../_config/company-profile.md | Products in Scope | Ignore evidence for other products |
 | Review rules | ../../_config/review-rules.md | Approved Answer Max Age | Flag stale answers |
 

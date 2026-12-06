@@ -1,25 +1,34 @@
 # Eval: Scoring a Run
 
-This folder is the test harness, not a pipeline stage. Stages never read it. Only a human starts a scoring pass, and only after stage 05 is complete.
+This folder is the test harness, not a pipeline stage. Stages never read it. Only a human starts a scoring pass. The scorer is `_tools/score.py`.
 
 ## Contents
 
 | Location | What it holds |
 |----------|---------------|
-| answer-key/ | GitLab's own published CAIQ v4.1 for GitLab.com, from the CSA STAR Registry |
-| scripts/ | score.py: compares a run's answers to the answer key |
-| results/ | One scorecard per scored run: [client-slug]-scorecard.md |
+| answer-key/ | GitLab's own published CAIQ v4.1 for GitLab.com (not committed; see answer-key/CONTEXT.md) |
+| results/ | One scorecard per scored file: [answers-file-stem]-scorecard.md |
 
-## What Gets Measured
+## How to Score
+
+From the workspace root:
+
+1. Engine only (before human review): combine the stage 03 drafts, then score them.
+   `cat stages/03-drafting/output/[client-slug]-*-draft-answers.md > eval/results/[client-slug]-all-drafts.md`
+   `python _tools/score.py eval/results/[client-slug]-all-drafts.md`
+2. Final response: `python _tools/score.py stages/05-assembly/output/[client-slug]-final-response.md`
+
+## What Gets Measured (in order of importance)
 
 | Metric | Meaning |
 |--------|---------|
-| Agreement | Our Yes/No/NA matches GitLab's answer |
-| Hallucination | We answered Yes/No but our cited evidence does not support it, or GitLab answered differently and we had no citation |
-| Gap detection | Questions we marked `[NEEDS HUMAN INPUT]`, split by whether GitLab answered them from non-public evidence |
-| Coverage | Questions answered with at least one handbook citation |
+| Unsupported answers | Answered with no citation. Target: 0 |
+| Disagreements | Our Yes/No/NA differs from GitLab's. Each one is listed for a human to check |
+| Gaps split by key evidence | `[NEEDS HUMAN INPUT]` where GitLab cites a public page (possible miss) vs nothing public (expected) |
+| Answered where GitLab cites nothing public | Our answers that the public record cannot confirm. Verify these citations first |
+| Agreement | Shown beside an always-Yes baseline (GitLab answered Yes to 260 of 283, so raw agreement flatters) |
 
 ## Rules
 
 - Never copy anything from `answer-key/` into `shared/`, `_config/` or any stage folder.
-- Score the stage 03 drafts (before human review) as well as the final response, to measure the engine itself and not the reviewers.
+- A disagreement is not proof of error: GitLab may answer from non-public evidence. Read the cited evidence before judging.

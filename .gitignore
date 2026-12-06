@@ -8,7 +8,7 @@ __pycache__/
 *.pyc
 .venv/
 
-# Handbook snapshot: rebuilt by setup/scripts/ingest_handbook.py, never committed
+# Handbook snapshot: rebuilt by _tools/ingest_handbook.py, never committed
 .cache/
 shared/policies/gitlab-handbook/
 

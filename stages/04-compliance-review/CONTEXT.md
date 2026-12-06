@@ -28,7 +28,7 @@ Merge mode, once:
 | Artifact | Location | Format |
 |----------|----------|--------|
 | Batch flags | output/batches/[client-slug]-[domain-code]-flags.md | One section per flag, Decision left blank |
-| Batch cleared answers | output/batches/[client-slug]-[domain-code]-cleared.md | Same format as draft answers |
+| Batch cleared answers | output/batches/[client-slug]-[domain-code]-cleared.md | Answer block format, copied unchanged |
 | Review flags (merged) | output/[client-slug]-review-flags.md | The single file reviewers work in |
 
 ## Checkpoints

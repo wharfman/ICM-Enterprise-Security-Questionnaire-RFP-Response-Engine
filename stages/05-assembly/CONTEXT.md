@@ -10,7 +10,6 @@ One job: apply the reviewers' decisions and build the final response with an aud
 | Review flags | ../04-compliance-review/output/[client-slug]-review-flags.md | Full file, with Decisions | Human-decided answers |
 | Question list | ../01-intake/output/[client-slug]-questions.md | Full file | Original order and format |
 | Answer style | ../../_config/answer-style.md | Format Rules | Final formatting |
-| Writer | scripts/fill_caiq.py | Usage docstring only | Write answers into the CAIQ xlsx |
 
 ## Process
 
@@ -18,13 +17,13 @@ One job: apply the reviewers' decisions and build the final response with an aud
 2. Apply each decision: keep approved answers, use edited text, mark declined questions as declined.
 3. Merge with cleared answers and order by the original question list.
 4. Build an audit trail mapping each answer to its sources and, for flagged answers, its reviewer and decision.
-5. If the source was a CAIQ spreadsheet, run `scripts/fill_caiq.py` to write the answers into a copy of it.
+5. If the source was a CAIQ spreadsheet, run from the workspace root: `python _tools/fill_caiq.py stages/01-intake/input/<file>.xlsx stages/05-assembly/output/[client-slug]-final-response.md`. It refuses to write while gaps or invalid values remain.
 
 ## Outputs
 
 | Artifact | Location | Format |
 |----------|----------|--------|
-| Final response | output/[client-slug]-final-response.md | Questions in original order with final answers |
+| Final response | output/[client-slug]-final-response.md | Answer block format, questions in original order |
 | Completed questionnaire | output/[client-slug]-final-response.xlsx | Client's spreadsheet with answer columns filled (CAIQ only) |
 | Audit trail | output/[client-slug]-audit-trail.md | Table: ID, Sources, Reviewer, Decision |
 

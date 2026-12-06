@@ -7,11 +7,10 @@ One job: turn the client's raw questionnaire into a numbered question list split
 | Source | File/Location | Section/Scope | Why |
 |--------|---------------|---------------|-----|
 | Client questionnaire | input/[client-slug]-* | Full file (via script for xlsx) | Raw questions to parse |
-| Parser | scripts/parse_caiq.py | Usage docstring only | Deterministic CAIQ parsing |
 
 ## Process
 
-1. If the questionnaire is a CAIQ spreadsheet, run `python stages/01-intake/scripts/parse_caiq.py <file> <client-slug>`. Do not parse a spreadsheet by reading it yourself.
+1. If the questionnaire is a CAIQ spreadsheet, run `python _tools/parse_caiq.py stages/01-intake/input/<file>.xlsx <client-slug>`. Do not parse a spreadsheet by reading it yourself.
 2. For any other format, parse by hand: give every question a stable ID (keep the client's numbering), copy it verbatim with section, answer type and limit, and group by domain.
 3. Split compound questions into parts (Q12a, Q12b) and note the parent ID.
 4. List anything unparseable or ambiguous under an Issues heading in the question list.

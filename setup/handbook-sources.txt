@@ -1,4 +1,4 @@
-# GitLab handbook snapshot definition, read by setup/scripts/ingest_handbook.py
+# GitLab handbook snapshot definition, read by _tools/ingest_handbook.py
 # Repo: https://gitlab.com/gitlab-com/content-sites/handbook
 # Change the commit deliberately; every citation records it.
 commit 48b3719201dd36b01499c7bddb5294ca7b8eef21
