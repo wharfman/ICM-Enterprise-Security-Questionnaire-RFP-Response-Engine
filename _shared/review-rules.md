@@ -10,7 +10,7 @@
 - Insurance
 - Breach notification timelines
 - Data residency commitments
-- Audit rights
+- Customer audit rights (the customer auditing GitLab)
 
 ## Approved Answer Max Age
 12 months from the approval date.

@@ -5,6 +5,7 @@ One job: find the evidence for each question in one domain batch. Draft nothing.
 ## Inputs
 
 - Working (this run): `../01_intake/output/batches/[client-slug]-[domain-slug].md` (the questions and the CCM controls they test)
+- Working (this run): `../01_intake/output/[client-slug]-check.md` (must say `pass`)
 - Reference (every run): `../../_shared/rules.md`, `../../_templates/evidence-entry.md`
 - Reference (every run): `../../_shared/frameworks/ccm-v4.1-domain-map.md` (this domain's row and the Cross-Domain list only)
 - Reference (every run): the policy pages that row points to, under `../../_shared/policies/gitlab-handbook/`

@@ -4,7 +4,7 @@
 GitLab Inc.
 
 ## Products in Scope
-GitLab.com (GitLab's multi-tenant SaaS offering). Evidence that applies only to GitLab Dedicated or self-managed GitLab does not answer a question.
+GitLab.com (GitLab's multi-tenant SaaS offering). Evidence that applies only to GitLab Dedicated or self-managed GitLab does not answer a question. Evidence that covers GitLab.com together with other offerings (for example "GitLab.com and GitLab Dedicated", or company-wide policies) does.
 
 ## Certifications
 The handbook snapshot does not list GitLab.com's current certifications or report dates. Its certifications page refers readers to the GitLab Trust Center (https://trust.gitlab.com/), which is outside the snapshot. What the snapshot does state:

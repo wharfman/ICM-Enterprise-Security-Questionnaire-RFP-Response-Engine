@@ -31,4 +31,4 @@ Hard rules for every stage. Stage contracts point here; they do not repeat these
 
 ## Checks
 
-- Each stage ends at its Check. A check that is not a person writes a check file beside the output: `[client-slug]-check.md`, or `[client-slug]-[domain-slug]-check.md` for a batch. First line `pass` or `fail: <why>`. A fail stops the run there.
+- Each stage ends at its Check. A check that is not a person writes a check file beside the output: `[client-slug]-check.md`, or `[client-slug]-[domain-slug]-check.md` for a batch. First line `pass` or `fail: <why>`; second line the date and what was checked (for example `2026-12-05: 8 questions, 23 quotes`). A fail stops the run there.

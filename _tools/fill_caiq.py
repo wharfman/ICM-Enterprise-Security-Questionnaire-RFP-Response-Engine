@@ -75,13 +75,14 @@ def main() -> None:
     if gaps and not allow_gaps:
         errors.append(f"{len(gaps)} questions still say [NEEDS HUMAN INPUT]: {', '.join(gaps)}")
     if errors:
-        write_check(check, f"{len(errors)} problems, first: {errors[0]}")
+        write_check(check, f"{len(errors)} problems, first: {errors[0]}", f"{md.name} against {src.name}")
         print("NOT WRITTEN. Fix these first:", *errors, sep="\n  ")
         sys.exit(1)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     caiq.workbook.save(out)
-    write_check(check, f"{len(gaps)} questions left blank (--allow-gaps)" if gaps else None)
+    write_check(check, f"{len(gaps)} questions left blank (--allow-gaps)" if gaps else None,
+                f"{written} of {len(caiq.questions)} answers written to {out.name}")
     print(f"Wrote {written} of {len(caiq.questions)} answers to {out}")
     if gaps:
         print(f"Left blank ({len(gaps)} gaps): {', '.join(gaps)}")

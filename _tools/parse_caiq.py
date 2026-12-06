@@ -105,9 +105,10 @@ def main() -> None:
         print(f"  {code:4} {len(items):3}  batches/{slug}-{domain_slug(code)}.md")
     if not (len(qs) == rows_with_ids == total):
         why = f"source rows {rows_with_ids}, parsed {len(qs)}, batched {total}"
-        write_check(OUT / f"{slug}-check.md", why)
+        write_check(OUT / f"{slug}-check.md", why, f"{src.name}, row counts")
         sys.exit(f"AUDIT FAILED: {why}")
-    write_check(OUT / f"{slug}-check.md", None)
+    write_check(OUT / f"{slug}-check.md", None,
+                f"{src.name}: {len(qs)} questions, {len(domains)} batches, source rows = parsed = batched")
     print(f"Audit passed: source rows {rows_with_ids} = parsed {len(qs)} = batched {total}")
     if prefilled:
         print(f"WARNING: {len(prefilled)} questions already have answers in the source (listed under Issues)")

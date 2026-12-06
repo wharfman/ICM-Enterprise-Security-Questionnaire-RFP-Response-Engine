@@ -1,24 +1,26 @@
 # caiq-pilot: A&A review flags
 
-Check mode, from `caiq-pilot-a-and-a-draft-answers.md` against `caiq-pilot-a-and-a-evidence.md`. 5 of 8 answers flagged (security 5, legal 0).
+Check mode, from `caiq-pilot-a-and-a-draft-answers.md` against `caiq-pilot-a-and-a-evidence.md`. 6 of 8 answers flagged (security 6, legal 0).
 
 ### A&A-02.1
 - Domain: A&A
 - Reviewer: security
-- Reason: PARTIAL. Evidence Limits: the snapshot names external audits but states an annual frequency only for penetration tests, not for the audits themselves. The Answer is still Yes to "at least annually".
+- Reasons: PARTIAL, evidence mismatch
+- Note: The evidence's Limits line says the snapshot names external audits but states an annual frequency only for penetration tests, not for the audits themselves. The Answer is still Yes to "at least annually".
 - Question: Are independent audit and assurance assessments conducted according to relevant standards at least annually?
 - Draft: Answer: Yes. Description: GitLab Cloud Services, including GitLab.com, are covered by a SOC 2 Type 2 report (Security & Confidentiality), and GitLab's ISMS includes external audits. GitLab conducts external, independent penetration tests of its production architecture at least annually.
 - Evidence:
   - E1 (policies/gitlab-handbook/security/security-assurance/technical-and-organizational-measures.md, "Technical and Organizational Security Measures for GitLab Cloud Services", https://handbook.gitlab.com/handbook/security/security-assurance/technical-and-organizational-measures/): "GitLab Cloud Services (including GitLab.com and GitLab Dedicated) meet the specific requirements of data protection, including, without limitation, Article 28 of the General Data Protection Regulation and which are listed as SOC 2 Type 2 (Security & Confidentiality)."
   - E2 (policies/gitlab-handbook/security/isms.md, "Performance", https://handbook.gitlab.com/handbook/security/isms/): "External audits (SOC 2 Type 2, TISAX, customer security assessments)"
-  - E3 (policies/gitlab-handbook/security/security-assurance/field-security/independent_security_assurance.md, "SaaS", https://handbook.gitlab.com/handbook/security/security-assurance/field-security/independent_security_assurance/): "GitLab conducts external, independent [penetration tests](/handbook/security/penetration-testing-policy/) of our [production architecture](/handbook/engineering/infrastructure-platforms/production/architecture/) at least annually."
+  - E3 (policies/gitlab-handbook/security/security-assurance/field-security/independent_security_assurance.md, "SaaS", https://handbook.gitlab.com/handbook/security/security-assurance/field-security/independent_security_assurance/): "GitLab conducts external, independent penetration tests of our production architecture at least annually."
 - Decision:
 - Edited answer:
 
 ### A&A-03.1
 - Domain: A&A
 - Reviewer: security
-- Reason: PARTIAL. Evidence Limits: the risk-based testing is done by GitLab's own Security Compliance team; the snapshot does not say the external, independent assessments follow a risk-based plan. The Answer is still Yes to a question about independent assessments.
+- Reasons: PARTIAL, evidence mismatch
+- Note: The evidence's Limits line says the risk-based testing is done by GitLab's own Security Compliance team; the snapshot does not say the external, independent assessments follow a risk-based plan. The Answer is still Yes to a question about independent assessments.
 - Question: Are independent audit and assurance assessments performed according to risk-based plans and policies, and in response to significant changes or emerging risks?
 - Draft: Answer: Yes. Description: GitLab's Security Compliance team performs risk-based control testing driven by GitLab's quarterly risk assessments. Controls are selected each quarter using risk criteria that include changes in people, process or technology. GitLab also performs annual security operational risk assessments of production applications and services, recorded in a risk register and prioritized by risk level.
 - Evidence:
@@ -29,10 +31,25 @@ Check mode, from `caiq-pilot-a-and-a-draft-answers.md` against `caiq-pilot-a-and
 - Decision:
 - Edited answer:
 
+### A&A-04.1
+- Domain: A&A
+- Reviewer: security
+- Reasons: evidence mismatch
+- Note: Every sentence matches its quote, but the Answer is Yes to a question that also covers legal/contractual and statutory requirements applicable to the audit, and no quote shows those parts.
+- Question: Is compliance verified regarding all relevant standards, regulations, legal/contractual, and statutory requirements applicable to the audit?
+- Draft: Answer: Yes. Description: GitLab continuously monitors its security controls, which are mapped to applicable regulatory requirements and to the certifications and frameworks GitLab has committed to. The Security Compliance team monitors changes to relevant laws, regulations, standards and guidelines, and prepares for external audits by gathering evidence and documentation to demonstrate compliance with standards such as SOC 2 and ISO 27001.
+- Evidence:
+  - E1 (policies/gitlab-handbook/security/security-assurance/security-compliance/_index.md, "Core Competencies", https://handbook.gitlab.com/handbook/security/security-assurance/security-compliance/): "Continuous Monitoring of GitLab's Security Controls which are mapped to applicable regulatory requirements and security certifications/frameworks we have committed to."
+  - E2 (same file and section): "Monitoring drafts and changes to relevant laws, executive orders, directives, regulations, policies, standards, and guidelines."
+  - E3 (policies/gitlab-handbook/security/security-assurance/security-compliance/certifications.md, "External Audits, Certifications, and Attestations", https://handbook.gitlab.com/handbook/security/security-assurance/security-compliance/certifications/): "**Preparation and Coordination**: The team prepares for external audits by gathering necessary evidence, documentation, and ensuring the organization is ready to demonstrate compliance with standards such as SOC 2, ISO 27001, or other industry-specific regulations."
+- Decision:
+- Edited answer:
+
 ### A&A-05.1
 - Domain: A&A
 - Reviewer: security
-- Reason: evidence mismatch. "tracks them until the gaps are closed before the next audit" is stronger than E2, which says the team "tracks the progress of these plans, and ensures that actions are taken to close gaps before the next audit" (it does not say gaps are always closed). Also, no cited quote covers audit planning, report generation, review of past reports, or alignment with auditing standards, though the Answer is Yes and Status DRAFTED.
+- Reasons: evidence mismatch
+- Note: "tracks them until the gaps are closed before the next audit" is stronger than E2, which says the team "tracks the progress of these plans, and ensures that actions are taken to close gaps before the next audit" (it does not say gaps are always closed). Also, no cited quote covers audit planning, report generation, review of past reports, or alignment with auditing standards, though the Answer is Yes and Status DRAFTED.
 - Question: Is an audit management process defined and implemented to support audit planning, risk analysis, security control assessments, conclusions, remediation schedules, report generation, and reviews of past reports and supporting evidence and aligned with relevant auditing standards?
 - Draft: Answer: Yes. Description: GitLab's Security Compliance team is the primary point of contact between auditors and the company and facilitates audit activities such as walkthroughs and interviews. Control testing assesses design and operating effectiveness and is managed through a defined control lifecycle in GitLab's governance, risk and compliance (GRC) application. When audits identify findings, the team develops remediation plans and tracks them until the gaps are closed before the next audit.
 - Evidence:
@@ -46,7 +63,8 @@ Check mode, from `caiq-pilot-a-and-a-draft-answers.md` against `caiq-pilot-a-and
 ### A&A-06.1
 - Domain: A&A
 - Reviewer: security
-- Reason: evidence mismatch. The draft drops E1's scope: the program covers findings, exceptions or deficiencies "for any Tier 3 information system risks"; the draft presents it as covering findings generally.
+- Reasons: evidence mismatch
+- Note: The draft drops E1's scope: the program covers findings, exceptions or deficiencies "for any Tier 3 information system risks"; the draft presents it as covering findings generally.
 - Question: Is a risk-based corrective action plan to remediate audit findings established, documented, approved, communicated, applied, evaluated, and maintained?
 - Draft: Answer: Yes. Description: GitLab's Observation Management Program identifies, tracks, remediates and risk-rates findings, exceptions and deficiencies, including those from external audit activities. Remediation SLAs are set by each observation's risk rating, and testing results are reviewed by management together with remediation plans.
 - Evidence:
@@ -60,7 +78,8 @@ Check mode, from `caiq-pilot-a-and-a-draft-answers.md` against `caiq-pilot-a-and
 ### A&A-06.2
 - Domain: A&A
 - Reviewer: security
-- Reason: evidence mismatch. "managers through executive leadership handle escalation and resourcing" names a role that E2 does not contain; the quote is only "Responsible for escalation as necessary and resource allocation for remediation activity." with no subject.
+- Reasons: evidence mismatch
+- Note: "managers through executive leadership handle escalation and resourcing" names a role that E2 does not contain; the quote is only "Responsible for escalation as necessary and resource allocation for remediation activity." with no subject.
 - Question: Is the remediation status of audit findings regularly reviewed and reported to relevant stakeholders?
 - Draft: Answer: Yes. Description: A Finding Coordinator tracks the milestones, work progress and validation of each remediation, and managers through executive leadership handle escalation and resourcing. Testing results and remediation plans are reviewed by management, and GitLab's ISMS includes unified reporting to executive leadership and external stakeholders.
 - Evidence:

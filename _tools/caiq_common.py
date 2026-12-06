@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 import openpyxl
@@ -200,10 +201,13 @@ def is_gap(value: str) -> bool:
     return not value or GAP_MARKER in value
 
 
-def write_check(path: Path, failure: str | None) -> None:
-    """Write a stage check file: first line `pass` or `fail: <why>` (see _shared/rules.md)."""
+def write_check(path: Path, failure: str | None, checked: str = "") -> None:
+    """Write a stage check file (see _shared/rules.md): line 1 `pass` or `fail: <why>`,
+    line 2 today's date and what was checked."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(("pass" if failure is None else f"fail: {failure}") + "\n", encoding="utf-8")
+    first = "pass" if failure is None else f"fail: {failure}"
+    second = f"{date.today().isoformat()}: {checked}" if checked else date.today().isoformat()
+    path.write_text(f"{first}\n{second}\n", encoding="utf-8")
 
 
 def md_cell(text: str) -> str:

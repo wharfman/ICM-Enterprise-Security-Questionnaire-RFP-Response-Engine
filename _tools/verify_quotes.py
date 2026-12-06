@@ -6,8 +6,11 @@ Usage (from the workspace root):
 Checks, per _templates/evidence-entry.md:
     - every question in the batch has exactly one entry, and no unknown IDs
     - Match is DIRECT, PARTIAL or NONE; NONE carries [NEEDS HUMAN INPUT], the others have quotes
-    - every quoted File exists under _shared/, every quote appears word for word in it,
-      its Section is a heading in that file, and its URL is that file's source URL
+    - every quoted File exists under _shared/, every quote appears word for word in its
+      body text (not its front matter), its Section is a heading in that file (or the
+      page title, for text above the first heading), and its URL is that file's source URL
+    - inside an entry, every non-blank line is a heading, a field (- Name: value) or a
+      quote line starting with >, so no quote line or note is silently skipped
 
 Word for word means: identical words in identical order. Whitespace, line breaks,
 curly vs straight quotes and Markdown formatting (**, _, `, [text](url)) are ignored.
@@ -44,7 +47,14 @@ def _demarkdown(text: str) -> str:
     return text
 
 
+def body_text(file_text: str) -> str:
+    """The page without its source header and front matter: only body text is quotable."""
+    file_text = re.sub(r"^<!-- source:.*?-->\n", "", file_text)
+    return re.sub(r"^---\n.*?\n---\n", "", file_text, count=1, flags=re.S)
+
+
 def contains_quote(file_text: str, quote: str) -> bool:
+    file_text = body_text(file_text)
     if _plain(quote) in _plain(file_text):
         return True
     return _plain(_demarkdown(quote)) in _plain(_demarkdown(file_text))
@@ -96,6 +106,8 @@ def parse_evidence(text: str) -> dict[str, dict]:
             continue
         if e is not None and line.startswith(">"):
             e["quote"] += " " + line[1:].strip()
+        elif line.strip():
+            q.setdefault("stray", []).append(line.strip()[:60])
     return out
 
 
@@ -107,6 +119,8 @@ def check_evidence(evidence_path: Path, batch_path: Path) -> list[str]:
     errs = [f"{qid}: no evidence entry" for qid in ids if qid not in entries]
     errs += [f"{qid}: not in the batch" for qid in entries if qid not in ids]
     errs += [f"{qid}: more than one entry" for qid, q in entries.items() if q.get("duplicate")]
+    errs += [f"{qid}: line is not a field or a quote line (quote lines start with >): {s!r}"
+             for qid, q in entries.items() for s in q.get("stray", [])]
     cache: dict[Path, str] = {}
     for qid, q in entries.items():
         match = q["fields"].get("match", "").upper()
@@ -146,12 +160,14 @@ def main() -> None:
     target, batch = Path(sys.argv[1]), Path(sys.argv[2])
     errs = check_evidence(target, batch)
     check = target.parent / f"{target.stem.removesuffix('-evidence')}-check.md"
+    entries = parse_evidence(target.read_text(encoding="utf-8"))
+    checked = f"{target.name}: {len(entries)} entries, {sum(len(q['evidence']) for q in entries.values())} quotes"
     if errs:
-        write_check(check, f"{len(errs)} problems, first: {errs[0]}")
+        write_check(check, f"{len(errs)} problems, first: {errs[0]}", checked)
         print(f"FAIL ({len(errs)}):", *errs, sep="\n  ")
         print(f"Wrote {check}")
         sys.exit(1)
-    write_check(check, None)
+    write_check(check, None, checked)
     print(f"PASS: {target.name}")
     print(f"Wrote {check}")
 
